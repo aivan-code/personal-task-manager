@@ -1,0 +1,72 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personal Task Manager</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="sidebar">
+    <h2>Task Manager</h2>
+    <a href="/">Dashboard</a>
+    <a href="#tasks">My Tasks</a>
+</div>
+
+<div class="main">
+    <header>
+        <h1>Dashboard</h1>
+        <p>Manage your daily tasks easily.</p>
+    </header>
+
+    <div class="cards">
+        <div class="card">
+            <h3>Total Tasks</h3>
+            <h2>{{ total }}</h2>
+        </div>
+        <div class="card">
+            <h3>Pending</h3>
+            <h2>{{ pending }}</h2>
+        </div>
+        <div class="card">
+            <h3>Completed</h3>
+            <h2>{{ completed }}</h2>
+        </div>
+    </div>
+
+    <section class="task-section" id="tasks">
+        <h2>My Tasks</h2>
+
+        <form action="/add" method="POST" class="add-form">
+            <input type="text" name="title" placeholder="Enter a new task..." required>
+            <button type="submit">Add Task</button>
+        </form>
+
+        <div class="task-list">
+            {% for task in tasks %}
+            <div class="task">
+                <div>
+                    <span class="{% if task['status'] == 'Completed' %}done{% endif %}">
+                        {{ task['title'] }}
+                    </span>
+                    <small>{{ task['status'] }}</small>
+                </div>
+
+                <div class="actions">
+                    {% if task['status'] == 'Pending' %}
+                    <a href="/complete/{{ task['id'] }}" class="complete">Complete</a>
+                    {% endif %}
+                    <a href="/delete/{{ task['id'] }}" class="delete">Delete</a>
+                </div>
+            </div>
+            {% else %}
+            <p class="empty">No tasks yet. Add your first task!</p>
+            {% endfor %}
+        </div>
+    </section>
+</div>
+
+</body>
+</html>

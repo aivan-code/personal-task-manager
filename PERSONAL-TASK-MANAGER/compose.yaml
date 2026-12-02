@@ -1,0 +1,9 @@
+services:
+  task-manager:
+    build: .
+    container_name: personal-task-manager
+    ports:
+      - "7312:5000"
+    volumes:
+      - ./tasks.db:/app/tasks.db
+    restart: unless-stopped
